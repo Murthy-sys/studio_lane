@@ -28,16 +28,30 @@ export default function Gallery() {
         <span>Detail</span>
       </div>
       <motion.div className="gallery__row" style={{ x: x1 }}>
-        {[...top, ...top].map((src, i) => (
+        {[...top, ...top].map((im, i) => (
           <div className="gallery__item" key={`t${i}`}>
-            <img src={src} alt="" loading="lazy" />
+            <img
+              src={im.src}
+              srcSet={im.srcSet}
+              sizes="(max-width: 820px) 74vw, 30vw"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
           </div>
         ))}
       </motion.div>
       <motion.div className="gallery__row" style={{ x: x2 }}>
-        {[...bottom, ...bottom].map((src, i) => (
+        {[...bottom, ...bottom].map((im, i) => (
           <div className="gallery__item" key={`b${i}`}>
-            <img src={src} alt="" loading="lazy" />
+            <img
+              src={im.src}
+              srcSet={im.srcSet}
+              sizes="(max-width: 820px) 74vw, 30vw"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
           </div>
         ))}
       </motion.div>

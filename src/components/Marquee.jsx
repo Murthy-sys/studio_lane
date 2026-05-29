@@ -11,12 +11,12 @@ import { IMG } from "../images";
 // An interactive "index" of capabilities. Words stay still; hovering one
 // dims the rest and floats a live project image alongside the cursor.
 const ITEMS = [
-  { word: "Residential", meta: "Homes & villas", img: IMG.work[0].src },
-  { word: "Workspaces", meta: "Offices & studios", img: IMG.services.workspace },
-  { word: "Retail", meta: "Stores & F&B", img: IMG.services.retail },
-  { word: "Hospitality", meta: "Stays & spas", img: IMG.gallery[3] },
-  { word: "Modular Build", meta: "Off-site precision", img: IMG.gallery[0] },
-  { word: "Turnkey Delivery", meta: "Concept to keys", img: IMG.gallery[1] },
+  { word: "Residential", meta: "Homes & villas", media: IMG.work[0] },
+  { word: "Workspaces", meta: "Offices & studios", media: IMG.services.workspace },
+  { word: "Retail", meta: "Stores & F&B", media: IMG.services.retail },
+  { word: "Hospitality", meta: "Stays & spas", media: IMG.gallery[3] },
+  { word: "Modular Build", meta: "Off-site precision", media: IMG.gallery[0] },
+  { word: "Turnkey Delivery", meta: "Concept to keys", media: IMG.gallery[1] },
 ];
 
 export default function Marquee() {
@@ -71,7 +71,14 @@ export default function Marquee() {
                 </span>
                 {/* inline thumbnail — only shows on mobile, where hover can't */}
                 <span className="cap__thumb" aria-hidden>
-                  <img src={it.img} alt="" loading="lazy" />
+                  <img
+                    src={it.media.src}
+                    srcSet={it.media.srcSet}
+                    sizes="(max-width: 480px) 90vw, 100vw"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </span>
                 <span className="cap__meta">{it.meta}</span>
                 <span className="cap__arrow">
@@ -95,7 +102,13 @@ export default function Marquee() {
               exit={{ opacity: 0, scale: 0.82, rotate: 4 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             >
-              <img src={ITEMS[active].img} alt="" />
+              <img
+                src={ITEMS[active].media.src}
+                srcSet={ITEMS[active].media.srcSet}
+                sizes="360px"
+                alt=""
+                decoding="async"
+              />
               <span className="cap__preview-tag">View work</span>
             </motion.div>
           )}

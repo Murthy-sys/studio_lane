@@ -28,7 +28,14 @@ export default function Hero() {
     <section className="hero theme-dark" id="top" ref={ref}>
       {/* Cinematic background image */}
       <motion.div className="hero__bg" style={{ y: yImg, scale: scaleImg }}>
-        <img src={IMG.hero} alt="A beautifully designed modern living space" />
+        <img
+          src={IMG.hero.src}
+          srcSet={IMG.hero.srcSet}
+          sizes="100vw"
+          fetchPriority="high"
+          decoding="async"
+          alt="A beautifully designed modern living space"
+        />
       </motion.div>
       <div className="hero__veil" />
 

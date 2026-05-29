@@ -82,7 +82,9 @@ export default function Stats() {
 
         <div className="studio__feature">
           <ImageReveal
-            src={IMG.studio}
+            src={IMG.studio.src}
+            srcSet={IMG.studio.srcSet}
+            sizes="(max-width: 820px) 92vw, 50vw"
             alt="Inside a Studio Lane project"
             className="studio__photo"
           />

@@ -40,8 +40,11 @@ export default function Portfolio() {
                 <div className="work__media">
                   <motion.img
                     src={p.src}
+                    srcSet={p.srcSet}
+                    sizes="(max-width: 820px) 92vw, (max-width: 1024px) 50vw, 600px"
                     alt={p.title}
                     loading="lazy"
+                    decoding="async"
                     variants={{ rest: { scale: 1 }, hover: { scale: 1.08 } }}
                     transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                   />

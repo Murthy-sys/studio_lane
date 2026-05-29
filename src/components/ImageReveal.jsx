@@ -4,6 +4,8 @@ import { motion, useScroll, useTransform } from "framer-motion";
 // Cinematic image: clip-path wipe on enter + subtle scroll parallax-zoom.
 export default function ImageReveal({
   src,
+  srcSet,
+  sizes,
   alt = "",
   className = "",
   parallax = 12,
@@ -27,8 +29,11 @@ export default function ImageReveal({
     >
       <motion.img
         src={src}
+        srcSet={srcSet}
+        sizes={sizes}
         alt={alt}
         loading="lazy"
+        decoding="async"
         style={{ y, scale: 1.25 }}
         draggable={false}
       />

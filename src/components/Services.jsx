@@ -63,9 +63,12 @@ export default function Services() {
                   transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
                 >
                   <motion.img
-                    src={s.img}
+                    src={s.img.src}
+                    srcSet={s.img.srcSet}
+                    sizes="(max-width: 820px) 92vw, 33vw"
                     alt={s.title}
                     loading="lazy"
+                    decoding="async"
                     initial={{ scale: 1.4 }}
                     whileInView={{ scale: 1 }}
                     viewport={{ once: true, margin: "-60px" }}
