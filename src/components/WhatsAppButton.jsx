@@ -1,22 +1,14 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
 import { waLink } from "../config";
 
-// Floating WhatsApp launcher with a little nudge bubble.
+// Floating WhatsApp launcher.
 export default function WhatsAppButton() {
   const [show, setShow] = useState(false);
-  const [tip, setTip] = useState(false);
 
   useEffect(() => {
     const t1 = setTimeout(() => setShow(true), 1200);
-    const t2 = setTimeout(() => setTip(true), 3500);
-    const t3 = setTimeout(() => setTip(false), 11000);
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
-    };
+    return () => clearTimeout(t1);
   }, []);
 
   return (
@@ -29,29 +21,12 @@ export default function WhatsAppButton() {
           exit={{ scale: 0, opacity: 0 }}
           transition={{ type: "spring", stiffness: 260, damping: 18 }}
         >
-          <AnimatePresence>
-            {tip && (
-              <motion.div
-                className="wa__tip glass"
-                initial={{ opacity: 0, x: 16, scale: 0.9 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={{ opacity: 0, x: 16, scale: 0.9 }}
-              >
-                <button className="wa__tip-close" onClick={() => setTip(false)}>
-                  <X size={13} />
-                </button>
-                Got a space in mind? Chat with us 👋
-              </motion.div>
-            )}
-          </AnimatePresence>
-
           <a
             className="wa__btn"
             href={waLink()}
             target="_blank"
             rel="noreferrer"
             aria-label="Chat on WhatsApp"
-            onMouseEnter={() => setTip(true)}
           >
             <span className="wa__pulse" />
             <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor">

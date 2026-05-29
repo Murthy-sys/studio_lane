@@ -34,7 +34,7 @@ export default function Marquee() {
 
   return (
     <section
-      className="cap theme-dark"
+      className="cap"
       id="capabilities"
       aria-label="What we design"
       onMouseMove={onMove}

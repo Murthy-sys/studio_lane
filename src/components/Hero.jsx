@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight, Star, Play } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import MagneticButton from "./MagneticButton";
 import { IMG } from "../images";
 
@@ -94,55 +94,6 @@ export default function Hero() {
           </MagneticButton>
         </motion.div>
 
-        {/* Mobile-only social proof (desktop shows the floating card) */}
-        <motion.div
-          className="hero__proof"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.25 }}
-        >
-          <div className="hero__proof-avatars">
-            {[
-              ["A", "var(--coral)"],
-              ["K", "var(--rose)"],
-              ["S", "var(--gold)"],
-            ].map(([ch, bg]) => (
-              <span key={ch} style={{ background: bg }}>
-                {ch}
-              </span>
-            ))}
-          </div>
-          <div className="hero__proof-text">
-            <div className="hero__proof-stars">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} size={13} fill="currentColor" />
-              ))}
-            </div>
-            <span>Loved by 480+ happy clients</span>
-          </div>
-        </motion.div>
-      </motion.div>
-
-      {/* Floating glass review card */}
-      <motion.div
-        className="hero__card glass"
-        initial={{ opacity: 0, y: 30, x: 20 }}
-        animate={{ opacity: 1, y: 0, x: 0 }}
-        transition={{ delay: 1.3, duration: 0.8 }}
-      >
-        <div className="hero__card-stars">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <Star key={i} size={15} fill="currentColor" />
-          ))}
-        </div>
-        <p>"They handed over two days early — and it looks unreal."</p>
-        <div className="hero__card-who">
-          <span className="hero__card-avatar">A</span>
-          <div>
-            <strong>Ananya R.</strong>
-            <small>Homeowner · Jubilee Hills</small>
-          </div>
-        </div>
       </motion.div>
 
       <div className="hero__scroll">

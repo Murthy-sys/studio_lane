@@ -3,7 +3,7 @@ import { SITE, waLink } from "../config";
 
 export default function Footer() {
   return (
-    <footer className="footer theme-dark">
+    <footer className="footer">
       <div className="container">
         <div className="footer__cta glass">
           <h2>

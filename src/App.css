@@ -906,8 +906,8 @@ a.contact__channel:hover {
 .footer {
   padding: 80px 0 40px;
   border-top: 1px solid var(--border);
-  /* dark footer band on the light page */
-  background: linear-gradient(180deg, #100e14, #0b0a0e);
+  /* warm light footer, matching the page */
+  background: linear-gradient(180deg, transparent, rgba(207, 116, 64, 0.06));
 }
 .footer__cta {
   text-align: center;
@@ -1170,7 +1170,7 @@ a.contact__channel:hover {
   line-height: 1.05;
   letter-spacing: -0.01em;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(246, 241, 236, 0.42);
+  -webkit-text-stroke: 1px rgba(34, 26, 20, 0.42);
   transition: -webkit-text-stroke 0.4s;
   position: relative;
 }
@@ -1265,7 +1265,8 @@ a.contact__channel:hover {
   border-radius: 100px;
   background: rgba(11, 10, 14, 0.55);
   backdrop-filter: blur(8px);
-  border: 1px solid var(--border);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f6f1ec;
 }
 
 .cap__thumb {
